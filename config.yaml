@@ -1,0 +1,129 @@
+# Touchless 3D Gesture Control System Configuration
+# Co-Op Project - Academic Institution
+
+# Camera Settings
+camera:
+  device_id: 0                # Default webcam (0)
+  width: 1280                 # Frame width
+  height: 720                 # Frame height
+  fps: 30                     # Frames per second
+  mirror: true                # Mirror image for intuitive control
+  auto_exposure: true         # Auto adjust exposure
+  auto_white_balance: true    # Auto white balance
+
+# Gesture Detection Settings
+gesture:
+  min_detection_confidence: 0.7    # Minimum confidence for hand detection
+  min_tracking_confidence: 0.5     # Minimum confidence for hand tracking
+  max_num_hands: 1                 # Maximum number of hands to detect
+  gesture_hold_time: 0.3           # Time to hold gesture before action (seconds)
+  
+  # Gesture thresholds (normalized 0-1)
+  pinch_threshold: 0.05            # Distance for pinch detection
+  fist_threshold: 0.15             # Distance for fist detection
+  swipe_threshold: 0.1             # Movement for swipe detection
+  
+  # Sensitivity
+  rotation_sensitivity: 0.5        # Rotation sensitivity multiplier
+  zoom_sensitivity: 0.1            # Zoom sensitivity multiplier
+  pan_sensitivity: 0.05            # Pan sensitivity multiplier
+
+# 3D Visualization Settings
+visualization:
+  window_width: 1024               # 3D window width
+  window_height: 768               # 3D window height
+  background_color: [0.05, 0.05, 0.1]  # RGB background (dark blue)
+  model_color: [0.7, 0.7, 0.9]    # Default model color (light blue)
+  show_coordinate_frame: true      # Show XYZ coordinate frame
+  enable_lighting: true            # Enable 3D lighting
+  point_size: 3.0                  # Point size for point clouds
+  
+  # Camera settings
+  initial_distance: 3.0            # Initial camera distance from model
+  min_distance: 0.5                # Minimum zoom distance
+  max_distance: 10.0               # Maximum zoom distance
+
+# Application Settings
+application:
+  show_help_overlay: true          # Show help text overlay
+  show_debug_info: false           # Show debug information
+  save_logs: true                  # Save application logs
+  log_level: "INFO"                # Log level (DEBUG, INFO, WARNING, ERROR)
+  
+  # Performance
+  target_fps: 30                   # Target frames per second
+  max_frame_time: 0.1              # Maximum frame time before warning (seconds)
+  
+  # File paths
+  models_directory: "models"       # Directory for 3D models
+  data_directory: "data"           # Directory for data files
+  logs_directory: "logs"           # Directory for log files
+  
+  # Default models
+  default_model: "sample_cube.ply" # Default 3D model to load
+  fallback_to_default: true        # Use default model if specified model not found
+
+# Gesture to Action Mapping
+gesture_mapping:
+  pinch: "select"           # Pinch gesture -> Select action
+  pinch_move: "zoom"        # Pinch & move -> Zoom action
+  fist: "rotate"            # Closed fist -> Rotate action
+  swipe_left: "pan_left"    # Swipe left -> Pan left
+  swipe_right: "pan_right"  # Swipe right -> Pan right
+  open_hand: "reset"        # Open hand -> Reset view
+
+# System Requirements
+requirements:
+  # Minimum system requirements
+  min_python_version: "3.8"
+  min_opencv_version: "4.8.0"
+  min_mediapipe_version: "0.10.8"
+  min_open3d_version: "0.17.0"
+  
+  # Recommended
+  recommended_ram: "8 GB"
+  recommended_cpu: "4 cores"
+  recommended_webcam: "720p or higher"
+
+# Application Modes
+modes:
+  # Development mode (more verbose, debugging enabled)
+  development:
+    log_level: "DEBUG"
+    show_debug_info: true
+    enable_profiling: true
+    
+  # Production mode (optimized for performance)
+  production:
+    log_level: "INFO"
+    show_debug_info: false
+    enable_profiling: false
+    
+  # Demo mode (for presentations)
+  demo:
+    log_level: "WARNING"
+    show_help_overlay: true
+    auto_reset: true           # Auto reset view after inactivity
+    inactivity_timeout: 30     # Seconds before auto reset
+
+# Medical/Industrial Settings (Application-specific)
+medical_mode:
+  enable_sterile_ui: true      # Simplified UI for medical use
+  show_patient_info: false     # Show patient information overlay
+  enable_emergency_stop: true  # Enable emergency stop gesture
+  
+industrial_mode:
+  enable_glove_mode: true      # Optimize for gloved hands
+  vibration_feedback: false    # Haptic feedback (if supported)
+  enable_safety_checks: true   # Additional safety checks
+
+# Export Settings
+export:
+  screenshot_format: "png"     # Format for screenshots
+  video_format: "mp4"          # Format for video recording
+  model_export_format: "ply"   # Format for 3D model export
+  
+  # Quality settings
+  screenshot_quality: 95       # JPEG quality (0-100)
+  video_bitrate: 5000          # Video bitrate in kbps
+  model_precision: 6           # Decimal precision for model coordinates

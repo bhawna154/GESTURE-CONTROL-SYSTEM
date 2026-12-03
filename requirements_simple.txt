@@ -1,0 +1,6 @@
+# Essential dependencies for Touchless Gesture Control System
+opencv-python
+mediapipe
+numpy
+Pillow
+matplotlib
